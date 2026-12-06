@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#123f70"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SCT Guide"><meta name="robots" content="noindex"><title>Sunshine Coast Trail app demo</title>
+<script>window.onerror=function(m,s,l,c){try{var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#c8312b;color:#fff;font:13px/1.3 system-ui;padding:8px 10px;border-radius:8px";d.textContent="Something went wrong: "+m+" (line "+l+":"+c+"). Please send a screenshot.";(document.body||document.documentElement).appendChild(d);}catch(e){}};</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#123f70"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SCT Guide"><meta name="robots" content="noindex"><title>Sunshine Coast Trail app demo</title>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;500;600;700&display=swap">
@@ -17,10 +17,12 @@ LAYOUT: pitch column left, live phone right; on a phone the app is the whole scr
 */
 :root{color-scheme:light dark;
 --navy:#123f70;--navy2:#0c2c50;--orange:#ec6427;--sun:#fbd332;--green:#5f9e35;--sky:#38ade3;
---bg:light-dark(#f6f3ea,#141a1f);--card:light-dark(#ffffff,#1e262d);--ink:light-dark(#18232d,#eef1f3);--mute:light-dark(#5b6670,#9aa6b1);
---line:light-dark(#e3ddcc,#2d3943);--land:light-dark(#efe9d4,#26332b);--sea:light-dark(#a6d4ea,#12324a);--lake:light-dark(#8fc7e3,#1a4566);
---chip:light-dark(#f1ece0,#27313a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--bg:#f6f3ea;--card:#ffffff;--ink:#18232d;--mute:#5b6670;
+--line:#e3ddcc;--land:#efe9d4;--sea:#a6d4ea;--lake:#8fc7e3;
+--chip:#f1ece0;}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#141a1f;--card:#1e262d;--ink:#eef1f3;--mute:#9aa6b1;--line:#2d3943;--land:#26332b;--sea:#12324a;--lake:#1a4566;--chip:#27313a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a1f;--card:#1e262d;--ink:#eef1f3;--mute:#9aa6b1;--line:#2d3943;--land:#26332b;--sea:#12324a;--lake:#1a4566;--chip:#27313a}}
+:root{--lbl:#2f6f93}:root[data-theme=dark]{--lbl:#9fd0ea}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--lbl:#9fd0ea}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -56,7 +58,7 @@ button{cursor:pointer}
 .pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7ee07a;margin-right:5px;vertical-align:1px}
 .ib{width:36px;height:36px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-weight:700}
 .views{flex:1;position:relative;overflow:hidden;min-height:0}
-.view{position:absolute;inset:0;overflow:auto;display:none;-webkit-overflow-scrolling:touch}
+.view{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto;display:none;-webkit-overflow-scrolling:touch}
 .view.on{display:block}
 #v-map{overflow:hidden}#v-map.on{display:flex;flex-direction:column}
 #map{position:relative;flex:1;min-height:0;background:var(--sea)}
@@ -88,7 +90,7 @@ button{cursor:pointer}
 .sheet.mini .stats,.sheet.mini .prof,.sheet.mini .since{display:none}
 .hd{border:0;background:var(--chip);border-radius:99px;width:44px;height:6px;display:block;margin:-4px auto 8px;padding:0}
 .hd::after{content:'';display:block;height:18px;margin-top:-6px}
-.prof svg{position:absolute;inset:0;width:100%;height:100%}
+.prof svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
 .x{border:0;background:var(--chip);border-radius:50%;width:34px;height:34px;font-size:18px;line-height:1}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--mute);white-space:nowrap}
 .tag.eg{background:#fde9a6;color:#6b4e00}
@@ -111,7 +113,7 @@ button{cursor:pointer}
 .km small{display:block;font-weight:400;color:var(--mute);font-size:12px}
 .linkish{border:0;background:none;padding:0;text-align:left;width:100%;display:block}
 /* section detail */
-.detail{position:absolute;inset:0;background:var(--bg);z-index:5;overflow:auto;display:none}
+.detail{position:absolute;top:0;right:0;bottom:0;left:0;background:var(--bg);z-index:5;overflow:auto;display:none}
 .detail.on{display:block}
 .hero{background:var(--navy);color:#fff;padding:14px 14px 18px}
 .hero h2{font-size:26px;margin:8px 0 4px}
@@ -168,10 +170,10 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:1px solid var(--li
 .me{width:20px;height:20px;border-radius:50%;background:#1f7fe0;border:3px solid #fff;box-shadow:0 0 0 0 #1f7fe080;animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 14px #1f7fe000}100%{box-shadow:0 0 0 0 #1f7fe000}}
 @media (prefers-reduced-motion:reduce){.me{animation:none}}
-.lbl{font-size:12px;font-style:italic;color:light-dark(#2f6f93,#9fd0ea);white-space:nowrap;text-shadow:0 0 3px var(--sea)}
+.lbl{font-size:12px;font-style:italic;color:var(--lbl);white-space:nowrap;text-shadow:0 0 3px var(--sea)}
 .lbl.town{font-style:normal;font-weight:700;color:var(--ink);text-shadow:0 0 3px var(--land)}
 /* about overlay (phone only) */
-.about{position:absolute;inset:0;z-index:900;background:var(--navy);color:#fff;overflow:auto;padding:18px 18px 40px;display:none}
+.about{position:absolute;top:0;right:0;bottom:0;left:0;z-index:900;background:var(--navy);color:#fff;overflow:auto;padding:18px 18px 40px;display:none}
 .about.on{display:block}
 .about .pitch{display:block}
 #aboutBtn{display:none}
@@ -377,7 +379,7 @@ const wpOn=()=>{$('#cWp').setAttribute('aria-pressed','true');wpL.addTo(map);};
 const zoomWps=()=>{showWpList();follow=false;setTimeout(()=>{map.invalidateSize({pan:false});map.fitBounds(L.latLngBounds(WPS.map(w=>w.ll)),{padding:[40,40],paddingTopLeft:[40,60],maxZoom:15.5});},40);};
 $('#cWp').onclick=e=>{tog(e.currentTarget,wpL);if(e.currentTarget.getAttribute('aria-pressed')==='true')zoomWps();else if(sheetMode==='wplist')renderGps();};
 $('#cFit').onclick=()=>{hiL.setLatLngs([]);fitAll();};
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawBase);
+try{const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener?mq.addEventListener('change',drawBase):mq.addListener(drawBase);}catch(e){}
 new MutationObserver(drawBase).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 /* ---------- where am I ---------- */
@@ -483,6 +485,7 @@ $('#aboutBody').innerHTML=$('#pitch').innerHTML;
 $('#aboutBtn').onclick=()=>$('#about').classList.add('on');$('#aboutClose').onclick=()=>$('#about').classList.remove('on');
 try{const t=localStorage.getItem('sct-tab');if(t&&t!=='v-map')go(t);}catch(e){}
 addEventListener('resize',()=>map.invalidateSize());
+addEventListener('load',()=>setTimeout(()=>{map.invalidateSize();if(sheetMode==='gps'){renderGps();fitAll();}},300));
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script></body>
